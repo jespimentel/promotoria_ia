@@ -132,6 +132,18 @@ O pipeline tem **dois estágios idempotentes** (padrão obrigatório do projeto)
 
 Reprocessar exige pedido explícito (ou apontar o arquivo, que a skill então sobrescreve).
 
+## Uso com Claude Code e Antigravity
+
+As instruções comuns ficam em `AGENTS.md`. Os arquivos específicos são apenas pontes:
+
+- `CLAUDE.md` aponta para `AGENTS.md` no Claude Code.
+- `GEMINI.md` aponta para `AGENTS.md` no Antigravity/Gemini.
+- `.agent/rules/promotoria-ia.md` expõe essas instruções como regra do workspace.
+- `.agent/skills/` aponta para `.claude/skills/`, evitando a duplicação das skills.
+
+Edite somente `AGENTS.md` e `.claude/skills/`. Não mantenha cópias paralelas das instruções ou
+dos arquivos `SKILL.md`.
+
 ## Estrutura do repositório
 
 ```
@@ -150,7 +162,13 @@ Reprocessar exige pedido explícito (ou apontar o arquivo, que a skill então so
 │       ├── alegacoes-finais/
 │       ├── denuncia/
 │       └── resumidor-pecas/
-├── CLAUDE.md              # instruções do projeto para o Claude Code
+├── .agent/
+│   ├── rules/
+│   │   └── promotoria-ia.md        # ponte para AGENTS.md
+│   └── skills/                     # compatibilidade com as skills do Claude
+├── AGENTS.md              # instruções comuns do repositório
+├── CLAUDE.md              # ponte para o Claude Code
+├── GEMINI.md              # ponte para o Antigravity/Gemini
 ├── pyproject.toml         # dependências (uv)
 └── README.md
 ```
