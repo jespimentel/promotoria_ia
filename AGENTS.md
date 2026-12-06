@@ -127,7 +127,10 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
     versionar uma referência pública, libere-a explicitamente no `.gitignore`.
 - **Base compartilhada:** `.agents/references/` guarda a base de teses e jurisprudência
   (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`, em **uma cópia só**
-  (não duplique nas skills). **Sigilosa: fica fora do Git** (ver `.gitignore`). Consulte-a de forma seletiva (`grep` pelos títulos), nunca inteira. A
+  (não duplique nas skills). **Sigilosa: fica fora do Git** (ver `.gitignore`). O usuário a gera
+  exportando suas notas do Google Keep num documento único do Google Docs, baixado em Markdown; cada
+  exportação substitui o arquivo, então não edite a base direto (mudanças duradouras vão para o Keep).
+  Se `teses.md` ou `julgados.md` não existir, a skill avisa e segue só com a pesquisa externa. Consulte-a de forma seletiva (`grep` pelos títulos), nunca inteira. A
   base é **curada pelo usuário**: seus itens podem e devem ser usados, se cabíveis à posição
   defendida na peça, **sem** verificação de vigência na web (esta vale só para fontes de fora).
 - **Pastas do pipeline são compartilhadas** (`input/`, `md/`, `output/`, planas — ver seção
@@ -214,6 +217,7 @@ São **dados sigilosos** e ficam fora do GitHub (ignorados pelo `.gitignore`, ex
 
 - `input/`, `md/` e `output/` — autos de entrada, texto extraído e peças/relatórios gerados.
 - `.agents/skills/**/references/` — os casos reais usados como referência de estilo.
+- `.agents/references/` — a base de teses e julgados (`teses.md`, `julgados.md`).
 
 Nunca remova essas entradas do `.gitignore`: elas permitem compartilhar as skills via GitHub
 sem expor dados de processos.

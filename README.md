@@ -113,7 +113,9 @@ validada por você no chat: relatório, encaminhamento, fundamentação e manife
 
 **Peças avulsas, `.docx` e manutenção:**
 
-> Resuma e indexe as peças `input/apelacao-defesa.docx` e `input/sentenca.pdf`.
+> Resuma e indexe as peças de `input/`.
+>
+> Resuma e indexe só a peça `input/sentenca.pdf`.
 >
 > Gere o docx das alegações finais do processo 1502524-61.2024.8.26.0599.
 >
@@ -315,8 +317,8 @@ primeiro a base local e só vai à web para o que faltar, buscando por tema jur�
 
 ## Atualizar as bases de conhecimento
 
-As skills de redação aprendem estilo e jurisprudência de bases que você mantém. As de **estilo**
-são sigilosas e ficam só na sua máquina; a de **teses e julgados** é pública e vai para o Git.
+As skills de redação aprendem estilo e jurisprudência de bases que você mantém. Todas são
+**sigilosas e ficam só na sua máquina** (fora do Git): as de estilo e a de teses e julgados.
 
 ### Denúncias de modelo (`.agents/skills/denuncia/references/`)
 
@@ -374,15 +376,23 @@ dados **anonimizados ou fictícios**:
 ### Teses e jurisprudência (`.agents/references/teses.md` e `julgados.md`)
 
 Base **compartilhada** pelas skills `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`,
-em **uma cópia só** (não duplique dentro das skills). Não é sigilosa e **vai para o Git**: editar o
-arquivo atualiza as quatro skills.
+em **uma cópia só** (não duplique dentro das skills). É **sigilosa e fica fora do Git**
+(`.agents/references/` está no `.gitignore`): num clone novo a pasta vem vazia e você precisa
+gerar os dois arquivos. Sem eles, as skills avisam e seguem só com a pesquisa externa.
 
-**Origem dos arquivos:** `teses.md` e `julgados.md` provêm de **notas do Google Keep**, exportadas
-para o Google Docs e baixadas de lá em Markdown (`.md`). Por isso a formatação herdada dessa cadeia
-(títulos em negrito, linhas só com link etc.) pode exigir ajuste manual. A base é **curada por
-você**: o Keep/Docs é a fonte de trabalho e estes arquivos são a cópia que as skills leem. Ao
-atualizar, repita o caminho (Keep → Docs → baixar como Markdown) e confira se os títulos continuam
-no padrão abaixo.
+**A fonte é o Google Keep.** Os arquivos são uma cópia, gerada por você, das suas notas do Keep
+(uma nota por tema). Para criar ou **atualizar** a base:
+
+1. No Keep, selecione todas as notas da base (as de teses ou as de julgados) e use **Copiar para
+   o Documentos Google**: as notas selecionadas viram **um documento único**.
+2. No Google Docs, baixe o documento em Markdown (**Arquivo → Fazer download → Markdown (.md)**).
+3. Salve como `.agents/references/teses.md` ou `.agents/references/julgados.md` (UTF-8),
+   **substituindo** o arquivo anterior.
+4. Confira a estrutura (padrão e comandos abaixo). A conversão herda formatação do Keep e do Docs
+   (títulos em negrito, linhas só com link etc.) e pode exigir ajuste manual.
+
+Como cada exportação substitui o arquivo inteiro, **edições feitas direto no `.md` se perdem na
+próxima atualização**: faça as mudanças duradouras no Keep.
 
 **Como as skills leem:** os arquivos são grandes (cerca de 630 KB), então nunca são lidos
 inteiros. A skill lista os títulos (`grep -n '^# ' ...`), escolhe os temas pertinentes e lê só
@@ -402,7 +412,9 @@ essas seções (`awk`, pelo título). Por isso a **estrutura importa**:
 1. Localize o julgado **em fonte oficial** (sites do STJ, STF ou TJSP) e copie a ementa e os dados
    completos. Notícias de portais jurídicos são apenas pista: encontre o julgado original.
 2. Procure se o tema já existe, para não duplicar: `grep -n -i 'palavra' .agents/references/julgados.md`.
-3. Acrescente a seção `# **Tema**` no fim do arquivo (ou junto ao tema semelhante). Linhas `##`
+3. Crie a nota no Keep (o título da nota vira o título `# **Tema**`) e refaça a exportação. Para
+   uso imediato, você pode acrescentar a seção também no `.md`, sabendo que a próxima exportação a
+   substitui. Linhas `##`
    dentro de `julgados.md` são tratadas como trecho jornalístico (pista, não citação); linhas
    `Obs.:` ou itens só com link também **não** valem como citação.
 4. **Não complete de memória** relator, número ou data. Se o dado faltar, deixe a entrada incompleta
@@ -419,11 +431,11 @@ essas seções (`awk`, pelo título). Por isso a **estrutura importa**:
    awk -v t="TERMO" '/^# /{p = index(tolower($0), tolower(t)) > 0} p' .agents/references/teses.md | head
    ```
 
-7. Salve em UTF-8 e faça o commit (o arquivo é versionado). Não copie a base para dentro das
-   pastas das skills.
+7. Não faça commit da base (ela é ignorada pelo Git) nem a copie para dentro das pastas das
+   skills. O backup é o próprio Keep.
 
-Se preferir, peça ao agente: "adicione este julgado à base de julgados", informando o número do
-processo; ele deve buscá-lo em fonte oficial e registrar só o que confirmar.
+Se preferir, peça ao agente: "localize este julgado", informando o número do processo; ele deve
+buscá-lo em fonte oficial e devolver só o que confirmar, no padrão acima, para você colar no Keep.
 
 ## Uso com Claude Code, Gemini e Codex
 
@@ -499,7 +511,7 @@ usa uns 2 GB de RAM (16 GB bastam).
 │   │   ├── resumidor-pecas/         # inclui o script de extração de .docx
 │   │   ├── md-to-docx/              # inclui assets/template.docx
 │   │   └── indexador-denuncias/
-│   └── references/        # teses.md e julgados.md (base compartilhada, versionada)
+│   └── references/        # teses.md e julgados.md (base compartilhada, sigilosa, fora do Git)
 ├── .claude/
 │   └── skills -> ../.agents/skills   # vínculo local (setup.py), fora do Git
 ├── scripts/
@@ -549,11 +561,14 @@ que preservam a estrutura de pastas):
 - `input/`, `md/` e `output/` (inclusive `output/versoes/`): autos de entrada, texto extraído e
   peças e relatórios gerados;
 - `.agents/skills/**/references/`: os casos reais usados como referência de estilo (salvo as
-  exceções públicas liberadas no `.gitignore`).
+  exceções públicas liberadas no `.gitignore`);
+- `.agents/references/`: a base de teses e julgados (`teses.md`, `julgados.md`), gerada a partir
+  das suas notas do Google Keep.
 
 Essas entradas do `.gitignore` permitem **compartilhar as skills** via GitHub sem expor dados de
 processos: não as remova. Como esses dados não vão pelo Git, leve-os entre máquinas por disco
-criptografado ou pasta privada e **mantenha backup** dos `references/`. Levar o `md/` evita refazer
+criptografado ou pasta privada e **mantenha backup** dos `references/` das skills (a base de
+teses e julgados se refaz a partir do Keep). Levar o `md/` evita refazer
 OCR e transcrição.
 
 Os modelos versionados (`assets/`) contêm dados institucionais da unidade: o fecho do

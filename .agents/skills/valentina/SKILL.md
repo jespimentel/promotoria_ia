@@ -44,7 +44,7 @@ Cada etapa só avança após confirmação explícita do usuário.
 Ordem de consulta:
  
 1. **Subsídios do usuário** (Etapa 2), com prioridade.
-2. **Base de teses e jurisprudência** (`.agents/references/`, compartilhada com `alegacoes-finais`, `apelacao` e `contrarrazoes`): consulte `.agents/references/teses.md` e `.agents/references/julgados.md` somente agora, nunca antes, e de forma seletiva (veja "Leitura seletiva das referências"). Nunca leia os arquivos inteiros, pois são muito grandes.
+2. **Base de teses e jurisprudência** (`.agents/references/`, compartilhada com `alegacoes-finais`, `apelacao` e `contrarrazoes`): consulte `.agents/references/teses.md` e `.agents/references/julgados.md` somente agora, nunca antes, e de forma seletiva (veja "Leitura seletiva das referências"). Nunca leia os arquivos inteiros, pois são muito grandes. Se a base não existir (ela fica fora do Git), informe o usuário e siga só com a pesquisa externa.
 3. **Repositórios da unidade**: se o ambiente der acesso (por exemplo, conector de arquivos), tente a consulta de modelos, pareceres e súmulas da unidade aderentes ao encaminhamento. Se não houver acesso, siga sem avisar mais que uma linha.
 4. **Web**: complemente com doutrina e, quando cabível, jurisprudência do STJ e do TJSP, preferindo julgados com menos de 3 anos.
 Prioridade da base de referências: se uma tese ou julgado de `.agents/references/` for aderente ao caso, ele orienta o encaminhamento. Se apontar para encaminhamento diferente do escolhido pelo usuário, **alerte, indique a tese ou julgado e pergunte se ele mantém ou muda o encaminhamento**. Não mude por conta própria. Se for compatível, aplique-o à fundamentação.

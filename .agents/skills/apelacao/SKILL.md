@@ -88,7 +88,7 @@ Use jurisprudência favorável à reforma da Sentença, preferencialmente dos ú
 
 Protocolo obrigatório:
 
-1. **Base local primeiro:** consulte `.agents/references/teses.md` e `.agents/references/julgados.md` (veja "Uso das referências").
+1. **Base local primeiro:** consulte `.agents/references/teses.md` e `.agents/references/julgados.md` (veja "Uso das referências"). Se a base não existir (ela fica fora do Git), informe o usuário e siga só com a pesquisa externa.
 2. **Pesquisa externa:** faça-a quando a base local não tiver precedente aderente, ou quando houver fundamento da Sentença sem resposta na base. Busque por tese e tribunal, com termos objetivos (por exemplo: "insignificância munição contexto outro crime STJ").
 3. **Confirmação:** só cite precedente de fora da base se confirmado em fonte oficial (sites do STJ, STF ou TJSP) ou em reprodução confiável do inteiro teor ou da ementa. Notícias de portais jurídicos ou dos próprios tribunais são pista, não citação: localize o julgado original. Os precedentes da base local, curada pelo usuário, dispensam nova confirmação.
 4. **Dados mínimos:** informe, quando disponíveis, tribunal, órgão julgador, classe e número, relator, data do julgamento e da publicação.

@@ -165,7 +165,7 @@ da transcrição. Consulte-as só depois de extraídos os fatos (passos 1 a 6).
 
 **1. Base local primeiro.** Consulte `.agents/references/teses.md` e `.agents/references/julgados.md`
 (base compartilhada com `apelacao`, `contrarrazoes` e `valentina`), sempre de forma seletiva, nunca
-inteiras, pois são grandes:
+inteiras, pois são grandes. Se a base não existir (ela fica fora do Git), informe o usuário e siga só com a pesquisa externa.
 
 1. Liste os títulos: `grep -n '^# ' .agents/references/teses.md .agents/references/julgados.md`.
    Cada título é um tema e o corpo vai até o próximo título.
