@@ -39,7 +39,7 @@ O usuário **não precisa extrair nada antes** de pedir uma skill. Ao ser aciona
 depende de `md/` verifica se o texto existe e, se faltar, aciona **ela mesma** o estágio de extração
 (sem perguntar): PDF → `extrator-pdf`; `.docx` → `extrair_texto.py`; mídia (só quando a skill usa
 prova oral, como `alegacoes-finais`) → `transcrever-midia`. Skills **em lote** extraem todas as
-origens pendentes de `input/`; skills **sob demanda, por caso** (`denuncia`, `apelacao`,
+origens pendentes de `input/` (a `resumidor-pecas`, só os `.pdf` e `.docx`); skills **sob demanda, por caso** (`denuncia`, `apelacao`,
 `contrarrazoes`, `anpp-manifestacao`, `valentina`, `localizar-pessoa`) extraem **só o PDF do caso**
 (o PDF cujo nome contém o CNJ ou nome-base indicado, ou o único PDF de `input/`). Se não houver nem
 `md` nem a origem, a skill informa e pede o arquivo. A extração é idempotente: não refaz o que já
@@ -64,8 +64,9 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   caso indicado. A `valentina` é interativa em quatro etapas e só é acionada pelo nome.
 - **`resumidor-pecas`** é um **fluxo à parte** (triagem de peças avulsas, nome-base = nome da peça,
   não o número do processo): grava `output/<peça>.md` + um `indice.md` consolidado; não colide com
-  o fluxo dos autos. Roda **só sob demanda**, para as peças apontadas: não varre `md/*.md`, que é
-  compartilhado com os autos e as transcrições.
+  o fluxo dos autos. Roda **em lote sobre `input/`**: indexa todo `.pdf` e `.docx` da pasta (ou só
+  as peças apontadas), extraindo o que faltar, e pula as que já constam do `indice.md`. Não varre
+  `md/*.md` (compartilhado com os autos e as transcrições) e ignora as mídias.
 
 - **`extrator-pdf`** (`.agents/skills/extrator-pdf/`) — extrai cada PDF de `input/` para
   `md/`, página por página, usando Tesseract nas páginas com menos de 500 caracteres.

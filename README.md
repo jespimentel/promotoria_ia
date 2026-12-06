@@ -166,7 +166,7 @@ Os `.docx` são extraídos pelo script `extrair_texto.py` (da `resumidor-pecas`)
 
 | Skill | O que faz | Saída |
 |---|---|---|
-| [`resumidor-pecas`](.agents/skills/resumidor-pecas/) | Triagem de **peças avulsas indicadas por você**: um `.md` por peça, com frontmatter (origem, tipo, resumo anonimizado) e texto integral, mais um `indice.md` consolidado. Não roda em lote sobre `md/`. | `output/<peça>.md` + `output/indice.md` |
+| [`resumidor-pecas`](.agents/skills/resumidor-pecas/) | Triagem de **todas as peças de `input/`** (`.pdf` e `.docx`; ou só as que você indicar): um `.md` por peça, com frontmatter (origem, tipo, resumo anonimizado) e texto integral, mais um `indice.md` consolidado. Pula as peças já indexadas e ignora as mídias. | `output/<peça>.md` + `output/indice.md` |
 | [`md-to-docx`](.agents/skills/md-to-docx/) | Apresentação: converte por script um `.md` de `output/` em `.docx` editável, com o template do projeto. | `output/<nome>.docx` |
 | [`indexador-denuncias`](.agents/skills/indexador-denuncias/) | Manutenção: converte uma pasta de denúncias `.docx` em modelos da skill `denuncia` e atualiza o índice. | `.agents/skills/denuncia/references/` |
 
@@ -235,8 +235,9 @@ O pipeline tem **dois estágios idempotentes**:
   `alegacoes-finais`) processam todos os autos de `md/` que ainda não têm a **sua própria** saída,
   gerando **um artefato por processo** (nunca consolidam vários processos num só) e excluindo as
   transcrições. Cada skill afere a idempotência contra o nome que ela mesma grava, nunca contra o
-  relatório `output/<base>.md` do esquematizar. As skills **por caso** e a `resumidor-pecas` só
-  processam o que você indicar.
+  relatório `output/<base>.md` do esquematizar. As skills **por caso** só processam o que você
+  indicar; a `resumidor-pecas` indexa em lote os `.pdf` e `.docx` de `input/` que ainda não estão
+  no `output/indice.md`.
 
 **Refazer** exige pedido explícito ou apontar o arquivo. Nesse caso a skill move a versão atual
 para `output/versoes/<nome>-AAAA-MM-DD-HHMM.<ext>` (via `scripts/arquivar_versao.py`) e grava a

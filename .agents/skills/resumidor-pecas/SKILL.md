@@ -1,6 +1,6 @@
 ---
 name: resumidor-pecas
-description: Lê o texto de peças processuais já extraído em md/<base>.md (originadas de .docx ou .pdf) indicadas pelo usuário e gera, para cada uma, um arquivo .md em output/ com frontmatter (arquivo de origem, tipo de peça e resumo em até 4 linhas) seguido do texto integral, mantendo um indice.md consolidado para disclosure progressivo. Use quando o usuário pedir para resumir, indexar ou triar peças processuais específicas; não roda em lote sobre md/.
+description: Indexa em lote todas as peças processuais de input/ (.pdf e .docx), lendo o texto extraído em md/<base>.md (extrai sozinha o que faltar) e gerando, para cada uma, um arquivo .md em output/ com frontmatter (arquivo de origem, tipo de peça e resumo em até 4 linhas) seguido do texto integral, mantendo um indice.md consolidado para disclosure progressivo. Pula as peças já presentes no índice. Use quando o usuário pedir para resumir, indexar ou triar as peças processuais carregadas (ou peças específicas que ele apontar).
 ---
 
 # Resumidor de Peças
@@ -12,7 +12,7 @@ clara, objetiva e fiel ao conteúdo dos documentos.
 
 ## Objetivo
 
-Para cada peça **indicada pelo usuário**, gerar um arquivo `.md` em `output/` composto de:
+Para cada peça encontrada em `input/` (ou, se o usuário apontar, para cada peça indicada), gerar um arquivo `.md` em `output/` composto de:
 
 1. **Frontmatter** com exatamente três campos:
    - `arquivo_origem` — nome do arquivo original, com extensão (ex.: `denuncia.docx`). É o
@@ -32,13 +32,18 @@ Além disso, manter um `indice.md` em `output/` que consolida o frontmatter de t
 para **disclosure progressivo**: o leitor escaneia o índice → abre o `.md` da peça de interesse
 (resumo) → lê o texto integral no mesmo arquivo, sem reabrir o original.
 
-## Só sob demanda (nunca em lote sobre `md/`)
+## Lote sobre `input/` (não sobre `md/`)
 
-A pasta `md/` é compartilhada com o fluxo dos autos (autos inteiros e transcrições de mídia). Por
-isso esta skill **não varre `md/*.md`**: processa só as peças que o usuário apontar (arquivos,
-lista ou nomes-base). Se ele não apontar nenhuma, pergunte quais peças triar e aguarde. Nunca
-trate como peça um `md/*-transcricao.md` (ou com `tipo_documento: transcricao_midia`) nem os
-autos de um processo, salvo indicação expressa.
+Sem indicação do usuário, a skill processa **todas as peças de `input/`**: cada arquivo `.pdf` ou
+`.docx` do nível de cima da pasta é uma peça. O lote parte de `input/`, e **não** de `md/*.md`,
+porque `md/` é compartilhada com o fluxo dos autos e guarda extrações antigas e transcrições; só
+entra no lote o `md/<base>.md` cuja origem `input/<base>.pdf|.docx` esteja em `input/` agora.
+
+- **Fora do lote:** mídias de áudio e vídeo (`.mp3`, `.mp4`, `.wav`, `.m4a` etc.), os
+  `md/*-transcricao.md` (ou com `tipo_documento: transcricao_midia`) e qualquer outro tipo de
+  arquivo. Liste-os como ignorados no relato final, sem processá-los.
+- **Peças apontadas:** se o usuário indicar arquivo(s) ou nome(s)-base, processe só esses.
+- **Nada a processar:** se `input/` não tiver `.pdf` nem `.docx`, informe e peça os arquivos.
 
 ## Convenção de nomes de arquivo
 
@@ -69,9 +74,10 @@ A skill consome `md/<base>.md`. Garanta que o texto da peça exista em `md/` ant
 ## Passos
 
 1. Determine a lista de peças a processar:
-   - Se o usuário apontou arquivo(s) específico(s), use-os (garantindo o `md/<base>.md`
-     correspondente — extraia-o antes, se faltar).
-   - Caso contrário, pergunte quais peças processar e aguarde (não liste `md/*.md`).
+   - Se o usuário apontou arquivo(s) específico(s), use-os.
+   - Caso contrário, liste os `.pdf` e `.docx` do nível de cima de `input/` (ver "Lote sobre
+     `input/`"), em ordem natural de nome.
+   - Garanta o `md/<base>.md` de cada uma (ver "Extração prévia automática").
 2. Leia `output/indice.md` (se existir) e descarte as peças cujo `arquivo_origem` já conste do
    índice (a menos que o usuário peça reprocessamento).
 3. Para cada peça a processar:
@@ -80,11 +86,16 @@ A skill consome `md/<base>.md`. Garanta que o texto da peça exista em `md/` ant
      `arquivo_origem` com a extensão real, ex.: `denuncia.docx`).
    - Identifique o **tipo de peça** e redija o **resumo (até 4 linhas)** a partir do conteúdo.
    - Escreva `output/<nome-base>.md` com o frontmatter (três campos) seguido do texto integral.
+   - **Colisão:** se `output/<nome-base>.md` já existir sem que a peça conste do `indice.md` (por
+     exemplo, o relatório canônico do `esquematizar-processos` para um PDF de autos), **não o
+     sobrescreva nem o arquive**: pule a peça e relate a colisão, sugerindo renomear o arquivo de
+     origem.
 4. Atualize `output/indice.md`:
    - Se não existir, crie-o com o cabeçalho e a linha de cabeçalho da tabela (ver modelo abaixo).
    - Para cada peça nova, **acrescente uma linha** à tabela, preservando as linhas já existentes.
 5. Ao final, informe em texto: quantas peças foram processadas, quantas foram ignoradas (já no
-   índice) e os nomes dos `.md` gerados.
+   índice), as colisões, os arquivos de `input/` fora do lote (mídias e outros tipos) e os nomes
+   dos `.md` gerados.
 
 ## Modelo do `.md` por peça
 
@@ -134,10 +145,13 @@ resumo: |
 
 ## Extração prévia automática
 
-Esta skill **não exige que o usuário extraia nada antes**. Para cada peça apontada que ainda não
-tenha `md/<base>.md`, acione **automaticamente, sem pedir confirmação**, a extração só daquele
-arquivo: a skill `extrator-pdf` (passando o caminho do PDF) ou, para `.docx`, o script indicado em
-"Pré-requisitos de ambiente". Não extraia o lote inteiro de `input/`. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
+Esta skill **não exige que o usuário extraia nada antes**. Para cada peça do lote (ou apontada)
+que ainda não tenha `md/<base>.md`, acione **automaticamente, sem pedir confirmação**, a extração:
+a skill `extrator-pdf` para os PDFs (sem argumentos ela extrai todos os PDFs pendentes de
+`input/`; com peças apontadas, passe só os caminhos delas) e, para cada `.docx` pendente, o script
+indicado em "Pré-requisitos de ambiente" (um arquivo por chamada). Não extraia peças que já tenham
+`md/<base>.md`, nem as mídias. Para poupar trabalho, extraia apenas as peças que ainda não constem
+do `indice.md`. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
 `extrator-pdf` (informar e pedir autorização antes de qualquer envio a LLM externa).
 
 ## Reprocessamento (versões anteriores)
