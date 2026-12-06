@@ -104,7 +104,7 @@ Não invente ementas, números, dados de julgamento ou trechos de acórdãos. Se
 A skill usa dois conjuntos de material:
 
 - `references/exemplo_absolvicao_parcial.md` e `references/exemplo_absolvicao_nulidade.md` (nesta skill): apelações reais com dados fictícios, para calibração de estilo, tom, extensão e estrutura;
-- `.agents/references/teses.md` e `.agents/references/julgados.md` (base **compartilhada** com `contrarrazoes` e `valentina`, fora das skills): base de teses e jurisprudência, ambas grandes.
+- `.agents/references/teses.md` e `.agents/references/julgados.md` (base **compartilhada** com `alegacoes-finais`, `contrarrazoes` e `valentina`, fora das skills): base de teses e jurisprudência, ambas grandes.
 
 Consulte os exemplos integralmente (são curtos). Consulte `teses.md` e `julgados.md` somente no passo 6, de forma seletiva, nunca inteiros:
 

@@ -11,7 +11,7 @@ Você atua como assistente jurídico. Para cada auto informado (ou todos os `md/
 não possuam relatório `output/<base>-flagrante.md`), produza um relatório estruturado em arquivo
 `.md`, seguindo o gabarito `assets/relatorio-flagrante.md`.
 
-Esta skill consome o **texto já extraído** em `md/<base>.md` (produzido pelo agente
+Esta skill consome o **texto já extraído** em `md/<base>.md` (produzido pela skill
 `extrator-pdf`), nunca o PDF direto. Se o `md/<base>.md` de um auto ainda não existir, rode
 antes o `extrator-pdf` sobre o PDF correspondente em `input/`.
 
@@ -35,6 +35,9 @@ antes o `extrator-pdf` sobre o PDF correspondente em `input/`.
    - Caso contrário, liste todos os `md/*.md` cujo **`output/<base>-flagrante.md` ainda não
      exista** (a menos que o usuário peça reprocessamento). A idempotência é aferida contra o
      sufixo `-flagrante` — não contra `output/<base>.md`.
+   - **Exclua sempre da lista** as transcrições (`md/*-transcricao.md` ou frontmatter
+     `tipo_documento: transcricao_midia`): são fontes complementares, não autos, e nunca geram
+     relatório próprio.
 2. Para cada auto, leia o conteúdo completo de `md/<base>.md` antes de extrair qualquer
    informação.
 3. Extraia, para CADA indiciado presente no auto, os seguintes campos:
@@ -65,8 +68,8 @@ antes o `extrator-pdf` sobre o PDF correspondente em `input/`.
 
 Esta skill **não exige que o usuário extraia nada antes**. Antes de classificar os `md/`, acione
 **automaticamente, sem pedir confirmação**, a skill `extrator-pdf` (sem argumentos, ela processa só
-os `input/*.pdf` que ainda não têm `md`, de forma idempotente) e, para peças em `.docx`, o script de
-extração indicado na seção de entrada. Se o usuário apontou um arquivo específico, extraia apenas
+os `input/*.pdf` que ainda não têm `md`, de forma idempotente) e, para peças em `.docx`, o script
+`uv run python .agents/skills/resumidor-pecas/scripts/extrair_texto.py input/<arquivo>.docx`. Se o usuário apontou um arquivo específico, extraia apenas
 ele. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
 `extrator-pdf` (informar e pedir autorização antes de qualquer envio a LLM externa).
 

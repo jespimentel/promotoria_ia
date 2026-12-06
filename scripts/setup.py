@@ -3,7 +3,7 @@
 Uso: uv run python scripts/setup.py
 
 - Cria o vínculo `.claude/skills` -> `.agents/skills` (symlink em Mac/Linux; junction no Windows,
-  que não exige admin nem modo desenvolvedor). O Gemini lê `.agents/skills` direto.
+  que não exige admin nem modo desenvolvedor). Gemini e Codex leem `.agents/skills` direto.
 - Verifica se ffmpeg, ffprobe e tesseract estão no PATH.
 """
 

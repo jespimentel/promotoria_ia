@@ -62,4 +62,8 @@ da data do {{evento criminoso / último evento criminoso}} (Súmula 54/STJ),}}
 ROL:
 1. {{Nome}} ({{categoria}}, fls. {{X}});
 2. {{Nome}} ({{categoria}}, fls. {{X}}).
+
+Piracicaba, data do protocolo.
+
+Promotor de Justiça
 ```

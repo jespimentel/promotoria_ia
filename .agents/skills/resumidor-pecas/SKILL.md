@@ -1,6 +1,6 @@
 ---
 name: resumidor-pecas
-description: Lê o texto de peças processuais já extraído em md/<base>.md (originadas de .docx ou .pdf) e gera, para cada uma, um arquivo .md em output/ com frontmatter (arquivo de origem, tipo de peça e resumo em até 4 linhas) seguido do texto integral, mantendo um indice.md consolidado para disclosure progressivo. Use quando o usuário pedir para resumir, indexar ou triar peças processuais.
+description: Lê o texto de peças processuais já extraído em md/<base>.md (originadas de .docx ou .pdf) indicadas pelo usuário e gera, para cada uma, um arquivo .md em output/ com frontmatter (arquivo de origem, tipo de peça e resumo em até 4 linhas) seguido do texto integral, mantendo um indice.md consolidado para disclosure progressivo. Use quando o usuário pedir para resumir, indexar ou triar peças processuais específicas; não roda em lote sobre md/.
 ---
 
 # Resumidor de Peças
@@ -12,8 +12,7 @@ clara, objetiva e fiel ao conteúdo dos documentos.
 
 ## Objetivo
 
-Para cada peça informada (ou todas as peças cujo texto esteja em `md/*.md` e ainda não
-referenciadas no índice), gerar um arquivo `.md` em `output/` composto de:
+Para cada peça **indicada pelo usuário**, gerar um arquivo `.md` em `output/` composto de:
 
 1. **Frontmatter** com exatamente três campos:
    - `arquivo_origem` — nome do arquivo original, com extensão (ex.: `denuncia.docx`). É o
@@ -33,7 +32,15 @@ Além disso, manter um `indice.md` em `output/` que consolida o frontmatter de t
 para **disclosure progressivo**: o leitor escaneia o índice → abre o `.md` da peça de interesse
 (resumo) → lê o texto integral no mesmo arquivo, sem reabrir o original.
 
-## Convenção de nomes de arquivo (modo lote)
+## Só sob demanda (nunca em lote sobre `md/`)
+
+A pasta `md/` é compartilhada com o fluxo dos autos (autos inteiros e transcrições de mídia). Por
+isso esta skill **não varre `md/*.md`**: processa só as peças que o usuário apontar (arquivos,
+lista ou nomes-base). Se ele não apontar nenhuma, pergunte quais peças triar e aguarde. Nunca
+trate como peça um `md/*-transcricao.md` (ou com `tipo_documento: transcricao_midia`) nem os
+autos de um processo, salvo indicação expressa.
+
+## Convenção de nomes de arquivo
 
 - Cada peça (`md/<base>.md`) gera SEMPRE um `.md` individual.
 - O `.md` de saída usa **exatamente o mesmo nome-base** da origem (ex.: `md/apelacao.md` →
@@ -64,7 +71,7 @@ A skill consome `md/<base>.md`. Garanta que o texto da peça exista em `md/` ant
 1. Determine a lista de peças a processar:
    - Se o usuário apontou arquivo(s) específico(s), use-os (garantindo o `md/<base>.md`
      correspondente — extraia-o antes, se faltar).
-   - Caso contrário, liste todos os `md/*.md`.
+   - Caso contrário, pergunte quais peças processar e aguarde (não liste `md/*.md`).
 2. Leia `output/indice.md` (se existir) e descarte as peças cujo `arquivo_origem` já conste do
    índice (a menos que o usuário peça reprocessamento).
 3. Para cada peça a processar:
@@ -127,11 +134,10 @@ resumo: |
 
 ## Extração prévia automática
 
-Esta skill **não exige que o usuário extraia nada antes**. Antes de classificar os `md/`, acione
-**automaticamente, sem pedir confirmação**, a skill `extrator-pdf` (sem argumentos, ela processa só
-os `input/*.pdf` que ainda não têm `md`, de forma idempotente) e, para peças em `.docx`, o script de
-extração indicado na seção de entrada. Se o usuário apontou um arquivo específico, extraia apenas
-ele. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
+Esta skill **não exige que o usuário extraia nada antes**. Para cada peça apontada que ainda não
+tenha `md/<base>.md`, acione **automaticamente, sem pedir confirmação**, a extração só daquele
+arquivo: a skill `extrator-pdf` (passando o caminho do PDF) ou, para `.docx`, o script indicado em
+"Pré-requisitos de ambiente". Não extraia o lote inteiro de `input/`. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
 `extrator-pdf` (informar e pedir autorização antes de qualquer envio a LLM externa).
 
 ## Reprocessamento (versões anteriores)
@@ -148,4 +154,5 @@ não existir). Depois grave a nova versão em `output/<peça>.md`. Ajustes pontu
 sobrescrevem a versão atual, sem arquivar. A idempotência considera só `output/`, nunca
 `output/versoes/`.
 
-O `output/indice.md` consolidado é regravado a cada execução e não é arquivado.
+O `output/indice.md` consolidado não é arquivado: ao refazer uma peça, substitua apenas a linha
+dela no índice, preservando as demais (o índice é sempre editado, nunca reescrito do zero).

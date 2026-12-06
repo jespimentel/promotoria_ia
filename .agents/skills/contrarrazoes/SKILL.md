@@ -71,7 +71,7 @@ Não invente ementas, números, dados de julgamento ou trechos de acórdãos. Se
 A skill usa dois conjuntos de material:
 
 - `references/exemplo_trafico_busca_pessoal.md` e `references/exemplo_receptacao.md` (nesta skill): contrarrazões reais com dados fictícios, para calibração de estilo, tom, extensão e argumentação;
-- `.agents/references/teses.md` e `.agents/references/julgados.md` (base **compartilhada** com `apelacao` e `valentina`, fora das skills): base de teses e jurisprudência, ambas grandes.
+- `.agents/references/teses.md` e `.agents/references/julgados.md` (base **compartilhada** com `alegacoes-finais`, `apelacao` e `valentina`, fora das skills): base de teses e jurisprudência, ambas grandes.
 
 Consulte tudo somente no passo 5. Leia os exemplos integralmente (são curtos). Se um exemplo trouxer estrutura, fórmula ou seção diferente do template (por exemplo, exame de pressupostos recursais ou "Era o que cabia relatar"), prevalece o template: os exemplos servem para estilo e argumentação, não para estrutura.
 

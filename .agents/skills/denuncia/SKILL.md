@@ -33,8 +33,9 @@ Se alguma página estiver marcada como pendente (`OCR PENDENTE`) ou o texto esti
 corrompido, não redija a denúncia com base em leitura parcial dessa página: informe o impedimento,
 identificando a página (o marcador de pendência traz o número da página do PDF), e peça ao usuário uma extração melhor. Não invente conteúdo ausente.
 
-Se houver mais de um `md` do mesmo caso (autos e transcrições `md/*-transcricao.md`, associadas e ordenadas conforme "Transcrições: associação e ordem" do `AGENTS.md`), trate-os como conjunto documental; havendo divergência material entre eles, interrompa e
-aponte o conflito ao usuário. Casos diferentes são processados separadamente, um por peça.
+A fonte é só o `md/<base>.md` do inquérito: **não use as transcrições** `md/*-transcricao.md`
+(a denúncia é anterior à instrução, e mídias deixadas em `input/` podem ser de outro processo).
+Casos diferentes são processados separadamente, um por peça.
 
 ## Base de conhecimento: `references/` (disclosure progressivo)
 
@@ -211,7 +212,9 @@ análise prévia: **não depende** do `esquematizar-processos` nem de qualquer o
 
 - Se o usuário indicou o caso (número CNJ, nome-base ou arquivo), use-o.
 - Se não indicou: havendo **um único** candidato (um só auto em `md/`, ou um só PDF em `input/`),
-  use-o; havendo vários, pergunte qual. A denúncia é uma peça por caso e **não é redigida em lote**.
+  use-o; havendo vários, pergunte qual. A denúncia é uma peça por caso e **nunca roda em lote
+  automático** sobre os `md/*.md`; só trata vários casos se o usuário os indicar expressamente, um
+  arquivo por caso.
 - Garanta o `md/<base>.md` conforme "Extração prévia automática" (abaixo).
 - Se `output/<base>-denuncia.md` já existir e o usuário não pediu para refazer, avise e não
   reescreva; para refazer, siga "Reprocessamento". A idempotência é aferida contra o sufixo
@@ -240,7 +243,7 @@ análise prévia: **não depende** do `esquematizar-processos` nem de qualquer o
 1. Salve a peça em `output/<base>-denuncia.md` (nome-base da origem + sufixo `-denuncia`), com os
    placeholders substituídos por texto corrido.
 2. Se o usuário apontou um **único** caso, apresente na resposta a análise preliminar e a peça
-   completa, em prosa e pronta para copiar e colar. Em lote com vários casos, **não** despeje
+   completa, em prosa e pronta para copiar e colar. Se o usuário indicou vários casos, **não** despeje
    análise nem peças: salve os arquivos e resuma.
 3. Ao final, informe quantos casos foram processados, quantos foram ignorados (já tinham
    `-denuncia.md`) e os nomes das peças geradas; informe, por peça, o exemplo utilizado e as

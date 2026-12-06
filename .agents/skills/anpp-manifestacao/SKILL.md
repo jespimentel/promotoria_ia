@@ -49,7 +49,7 @@ não indicar o caso, pergunte qual `md/<base>.md` usar.
 
 ## Regras do preâmbulo
 
-O trecho de "Noticiam os autos que" até "São testemunhas" deve ter a redação das denúncias do Promotor, para ser aproveitado sem alteração na peça acusatória, se houver denúncia. Veja os exemplos em `references-preambulo.md` e siga a estrutura, a ordem das informações e o tom, sem copiar conteúdo.
+O trecho de "Noticiam os autos que" até "São testemunhas" deve ter a redação das denúncias do Promotor, para ser aproveitado sem alteração na peça acusatória, se houver denúncia. Veja os exemplos em `references/exemplos-preambulo.md` e siga a estrutura, a ordem das informações e o tom, sem copiar conteúdo.
 
 **Estilo geral**
 - Terceira pessoa, linguagem impessoal e objetiva, sem adjetivos, sem juízo de valor e sem opinião do Promotor.

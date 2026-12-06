@@ -64,7 +64,8 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   caso indicado. A `valentina` é interativa em quatro etapas e só é acionada pelo nome.
 - **`resumidor-pecas`** é um **fluxo à parte** (triagem de peças avulsas, nome-base = nome da peça,
   não o número do processo): grava `output/<peça>.md` + um `indice.md` consolidado; não colide com
-  o fluxo dos autos.
+  o fluxo dos autos. Roda **só sob demanda**, para as peças apontadas: não varre `md/*.md`, que é
+  compartilhado com os autos e as transcrições.
 
 - **`extrator-pdf`** (`.agents/skills/extrator-pdf/`) — extrai cada PDF de `input/` para
   `md/`, página por página, usando Tesseract nas páginas com menos de 500 caracteres.
@@ -95,6 +96,10 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
 - **`localizar-pessoa`** (`.agents/skills/localizar-pessoa/`) — endereços, diligências e situação de
   localização de pessoas nos autos. Grava `output/<base>-localizar-pessoa.md`. Pesquisa externa só
   com autorização expressa, caso a caso, e sem enviar o CNJ.
+- **`md-to-docx`** (`.agents/skills/md-to-docx/`) — **apresentação**, fora do pipeline de geração:
+  converte, por script e a pedido, `output/<nome>.md` em `output/<nome>.docx` editável, com o template
+  do projeto (Arial 12, espaçamento 1,5, recuo de 1,25 cm, citações recuadas). Não regera conteúdo;
+  `.docx` existente só é refeito com `--refazer` (o anterior vai para `output/versoes/`).
 - **`indexador-denuncias`** (`.agents/skills/indexador-denuncias/`) — **manutenção**, fora do pipeline:
   converte uma pasta de denúncias `.docx` indicada pelo usuário em `denuncia/references/` e atualiza
   `references/indice.md`.
@@ -110,7 +115,7 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
 
 - **Skills** ficam sempre em `.agents/skills/<nome-da-skill>/`, com o `SKILL.md` e quaisquer
   arquivos de apoio dentro da própria pasta da skill, no **padrão Agent Skills** (funciona com
-  Claude, Gemini e outros agentes). Subpastas, conforme a necessidade:
+  Claude, Gemini, Codex e outros agentes). Subpastas, conforme a necessidade:
   - `scripts/` — código executável da skill (rodar com `uv run python`).
   - `assets/` — modelos e recursos estáticos: formulário/gabarito com placeholders, a estrutura
     que a skill preenche. Versionado no Git.
@@ -120,7 +125,7 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
     exceto o `.gitkeep` e as exceções públicas listadas nele (hoje, `cabimento-anpp.md`). Para
     versionar uma referência pública, libere-a explicitamente no `.gitignore`.
 - **Base compartilhada:** `.agents/references/` guarda a base de teses e jurisprudência
-  (`teses.md`, `julgados.md`) usada por `apelacao`, `contrarrazoes` e `valentina`, em **uma cópia só**
+  (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`, em **uma cópia só**
   (não duplique nas skills). Consulte-a de forma seletiva (`grep` pelos títulos), nunca inteira. A
   base é **curada pelo usuário**: seus itens podem e devem ser usados, se cabíveis à posição
   defendida na peça, **sem** verificação de vigência na web (esta vale só para fontes de fora).
@@ -170,10 +175,10 @@ as skills futuras:
 - **Restrição do `output/` plano (importante):** como `output/` é plano e todas as skills geram
   `.md`, o espaço de nomes é único. Para evitar colisão no fluxo dos autos, **apenas o
   `esquematizar-processos` grava no nome-base puro** `output/<base>.md` (relatório canônico); todas
-  as demais skills desse fluxo (`analisar-flagrante`, `alegacoes-finais`, `denuncia`) gravam com
-  **sufixo próprio** `output/<base>-<nome-da-skill>.md`. Assim, o relatório e os demais artefatos
-  coexistem no mesmo nome-base, e a `denuncia` pode inclusive **consumir** o relatório sem
-  sobrescrevê-lo. (O `resumidor-pecas` está em outro universo de nomes — peças avulsas — e não
+  as demais skills desse fluxo (ver a lista em "Skills disponíveis") gravam com **sufixo próprio**
+  `output/<base>-<nome-da-skill>.md`. Assim, o relatório e os demais artefatos coexistem no mesmo
+  nome-base, e uma skill pode **consumir** o relatório sem sobrescrevê-lo (hoje, só a
+  `anpp-manifestacao`, como apoio opcional). (O `resumidor-pecas` está em outro universo de nomes — peças avulsas — e não
   entra nessa disputa.) Para **refazer** um artefato já existente, **aponte o arquivo
   explicitamente** ou peça reprocessamento: a skill **arquiva a versão anterior** em
   `output/versoes/` antes de gravar a nova (ver "Versões anteriores").

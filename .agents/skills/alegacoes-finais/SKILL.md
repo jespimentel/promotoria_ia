@@ -156,16 +156,36 @@ estiver claramente localizável, não interrompa: preencha o ponto com
    falante ou o teor do trecho for ambíguo, use `[CONFERIR: ...]`.
 2. Com mais de um réu, repita a estrutura de qualificação, materialidade, autoria e antecedentes
    para cada um e reflita todos no pedido de condenação final.
-3. Se não houver preliminares a rebater, suprima integralmente a seção "PRELIMINARMENTE"
-   (cabeçalho e conteúdo).
 
 ### Fundamentação, tese e jurisprudência
 
-Para fundamentar a suficiência da prova, você pode pesquisar tese jurídica e jurisprudência, com as
-ferramentas de pesquisa disponíveis, quando isso fortalecer a peça. A pesquisa serve apenas à
-fundamentação: não é fonte de fatos, que vêm exclusivamente dos autos e da transcrição.
+Para fundamentar a suficiência da prova, use tese jurídica e jurisprudência quando isso fortalecer a
+peça. Elas servem apenas à fundamentação: não são fonte de fatos, que vêm exclusivamente dos autos e
+da transcrição. Consulte-as só depois de extraídos os fatos (passos 1 a 6).
 
-Só incorpore jurisprudência verificável:
+**1. Base local primeiro.** Consulte `.agents/references/teses.md` e `.agents/references/julgados.md`
+(base compartilhada com `apelacao`, `contrarrazoes` e `valentina`), sempre de forma seletiva, nunca
+inteiras, pois são grandes:
+
+1. Liste os títulos: `grep -n '^# ' .agents/references/teses.md .agents/references/julgados.md`.
+   Cada título é um tema e o corpo vai até o próximo título.
+2. Escolha os temas aderentes ao caso (por exemplo: palavra da vítima, depoimento policial,
+   reconhecimento, confissão, tráfico, receptação, dosimetria), pensando em termos alternativos.
+3. Leia só as seções escolhidas, com todas as ocorrências do título:
+   `awk -v t="TERMO" '/^# /{p = index(tolower($0), tolower(t)) > 0} p' .agents/references/teses.md`
+   e idem para `.agents/references/julgados.md`.
+4. Aderente significa mesmo tema e fatos juridicamente relevantes equivalentes; afinidade genérica
+   não basta.
+
+A base é **curada pelo usuário**: seus itens **podem e devem ser usados**, se cabíveis à tese
+condenatória, **sem** verificação de vigência na web, ainda que antigos, sem data ou divergentes
+entre si (havendo divergência, use o item que serve à posição defendida). Trechos jornalísticos
+(linhas `##` em `julgados.md`), itens só com link e itens com "Obs." são pista, não citação. Citação
+incompleta na base: reproduza como consta e sinalize, fora da minuta, "dados incompletos na base,
+conferir"; não complete de memória. Nunca transporte da base fatos de outros casos.
+
+**2. Pesquisa externa, só para o que faltar.** Quando a base não tiver item aderente, pesquise com as
+ferramentas disponíveis e só incorpore jurisprudência verificável:
 
 1. Localize o precedente em fonte oficial ou confiável (sítios dos tribunais, STJ, STF, TJSP,
    bases reconhecidas) e confirme tribunal, classe e número, relator, órgão julgador e datas de
@@ -180,10 +200,12 @@ Só incorpore jurisprudência verificável:
 6. Nunca cite de memória, nunca complete dados que não encontrou e nunca invente ementa. Se não
    conseguir verificar, não incorpore o precedente: mantenha a fundamentação sem a citação e
    indique o ponto fora da minuta.
-7. Precedentes que apareçam nos `references/` não são presumidos válidos para o caso: só os reutilize
-   se verificados nos termos acima e pertinentes à tese.
-8. Sem ferramenta de pesquisa disponível, não acrescente jurisprudência e sinalize o fato fora da
-   minuta.
+7. Precedentes que apareçam nos `references/` desta skill (exemplos de estilo) não são presumidos
+   válidos para o caso: só os reutilize se verificados nos termos acima e pertinentes à tese.
+8. Sem ferramenta de pesquisa disponível, use só a base local e sinalize o fato fora da minuta.
+
+Na resposta ao usuário, indique a origem de cada precedente citado: base local (teses ou julgados)
+ou pesquisa externa (com link).
 
 ## Regras antialucinação e de forma
 
@@ -217,8 +239,8 @@ Só incorpore jurisprudência verificável:
 
 Esta skill **não exige que o usuário extraia nada antes**. Antes de classificar os `md/`, acione
 **automaticamente, sem pedir confirmação**, a skill `extrator-pdf` (sem argumentos, ela processa só
-os `input/*.pdf` que ainda não têm `md`, de forma idempotente) e, para peças em `.docx`, o script de
-extração indicado na seção de entrada. Se o usuário apontou um arquivo específico, extraia apenas
+os `input/*.pdf` que ainda não têm `md`, de forma idempotente) e, para peças em `.docx`, o script
+`uv run python .agents/skills/resumidor-pecas/scripts/extrair_texto.py input/<arquivo>.docx`. Se o usuário apontou um arquivo específico, extraia apenas
 ele. Se houver mídias de audiência em `input/` sem `md/<base>-transcricao.md`, acione também, do mesmo
 modo, a skill `transcrever-midia`. Só depois siga o fluxo da skill. Se uma página ficar `OCR PENDENTE`, siga as regras do
 `extrator-pdf` (informar e pedir autorização antes de qualquer envio a LLM externa).
