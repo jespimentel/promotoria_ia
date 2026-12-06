@@ -40,7 +40,7 @@ depende de `md/` verifica se o texto existe e, se faltar, aciona **ela mesma** o
 (sem perguntar): PDF → `extrator-pdf`; `.docx` → `extrair_texto.py`; mídia (só quando a skill usa
 prova oral, como `alegacoes-finais`) → `transcrever-midia`. Skills **em lote** extraem todas as
 origens pendentes de `input/` (a `resumidor-pecas`, só os `.pdf` e `.docx`); skills **sob demanda, por caso** (`denuncia`, `apelacao`,
-`contrarrazoes`, `anpp-manifestacao`, `valentina`, `localizar-pessoa`) extraem **só o PDF do caso**
+`contrarrazoes`, `anpp-manifestacao`, `manutencao-prisao`, `defesa-previa`, `valentina`, `localizar-pessoa`) extraem **só o PDF do caso**
 (o PDF cujo nome contém o CNJ ou nome-base indicado, ou o único PDF de `input/`). Se não houver nem
 `md` nem a origem, a skill informa e pede o arquivo. A extração é idempotente: não refaz o que já
 existe. Páginas `OCR PENDENTE` seguem as regras do `extrator-pdf` (nunca enviar a LLM externa sem
@@ -55,12 +55,12 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   canônico dos autos.
 - **As demais skills do fluxo dos autos** gravam com **sufixo próprio**
   `output/<base>-<nome-da-skill>.md` (`-flagrante`, `-alegacoes-finais`, `-denuncia`, `-apelacao`,
-  `-contrarrazoes`, `-anpp-manifestacao`, `-valentina`, `-localizar-pessoa`), convivendo com aquele
+  `-contrarrazoes`, `-anpp-manifestacao`, `-manutencao-prisao`, `-defesa-previa`, `-valentina`, `-localizar-pessoa`), convivendo com aquele
   relatório no mesmo nome-base quando ele existir. Todas leem `md/<base>.md`; só a
   `anpp-manifestacao` usa o relatório do `esquematizar-processos` como apoio opcional.
 - **Skills sob demanda, por caso (não rodam em lote):** `denuncia`, `apelacao`, `contrarrazoes`,
-  `anpp-manifestacao`, `valentina` e `localizar-pessoa` dependem de decisão do usuário (objetivo
-  recursal, cabimento, encaminhamento, pessoa a localizar) e só rodam a pedido expresso, para o
+  `anpp-manifestacao`, `manutencao-prisao`, `defesa-previa`, `valentina` e `localizar-pessoa` dependem de decisão do
+  usuário (objetivo recursal, cabimento, pedido de revogação, encaminhamento, pessoa a localizar) e só rodam a pedido expresso, para o
   caso indicado. A `valentina` é interativa em quatro etapas e só é acionada pelo nome.
 - **`resumidor-pecas`** é um **fluxo à parte** (triagem de peças avulsas, nome-base = nome da peça,
   não o número do processo): grava `output/<peça>.md` + um `indice.md` consolidado; não colide com
@@ -92,6 +92,14 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   defensiva. Grava `output/<base>-contrarrazoes.md`.
 - **`anpp-manifestacao`** (`.agents/skills/anpp-manifestacao/`) — manifestação e notificações de ANPP,
   com o cabimento já decidido pelo Promotor. Grava `output/<base>-anpp-manifestacao.md`.
+- **`manutencao-prisao`** (`.agents/skills/manutencao-prisao/`) — manifestação pela manutenção da
+  prisão preventiva, em resposta ao pedido de revogação feito na resposta à acusação, com base
+  exclusiva na denúncia e no documento que fundamentou a custódia (audiência de custódia ou decisão
+  avulsa). Grava `output/<base>-manutencao-prisao.md`.
+- **`defesa-previa`** (`.agents/skills/defesa-previa/`) — manifestação sobre defesa prévia ou resposta
+  à acusação: rebate só as preliminares (como nas contrarrazões) e o eventual pedido de revogação da
+  preventiva (montado a partir do template da `manutencao-prisao`, fonte única desse texto),
+  reservando o mérito para o momento oportuno. Grava `output/<base>-defesa-previa.md`.
 - **`valentina`** (`.agents/skills/valentina/`) — analista jurídica em quatro etapas validadas
   (relatório, encaminhamento, fundamentação, manifestação). Grava `output/<base>-valentina.md` ao final.
 - **`localizar-pessoa`** (`.agents/skills/localizar-pessoa/`) — endereços, diligências e situação de
@@ -126,7 +134,7 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
     exceto o `.gitkeep` e as exceções públicas listadas nele (hoje, `cabimento-anpp.md`). Para
     versionar uma referência pública, libere-a explicitamente no `.gitignore`.
 - **Base compartilhada:** `.agents/references/` guarda a base de teses e jurisprudência
-  (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`, em **uma cópia só**
+  (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes`, `defesa-previa` e `valentina`, em **uma cópia só**
   (não duplique nas skills). **Sigilosa: fica fora do Git** (ver `.gitignore`). O usuário a gera
   exportando suas notas do Google Keep num documento único do Google Docs, baixado em Markdown; cada
   exportação substitui o arquivo, então não edite a base direto (mudanças duradouras vão para o Keep).

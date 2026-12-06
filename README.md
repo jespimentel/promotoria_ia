@@ -161,6 +161,8 @@ Os `.docx` são extraídos pelo script `extrair_texto.py` (da `resumidor-pecas`)
 | [`apelacao`](.agents/skills/apelacao/) | Apelação do MP (interposição e razões) a partir da sentença; pergunta o objetivo recursal quando ele não for claro. | `output/<base>-apelacao.md` |
 | [`contrarrazoes`](.agents/skills/contrarrazoes/) | Contrarrazões à apelação defensiva. | `output/<base>-contrarrazoes.md` |
 | [`anpp-manifestacao`](.agents/skills/anpp-manifestacao/) | Manifestação e notificações de ANPP, com o cabimento já decidido por você. Usa o relatório do esquematizar como apoio, se existir. | `output/<base>-anpp-manifestacao.md` |
+| [`manutencao-prisao`](.agents/skills/manutencao-prisao/) | Manifestação pela manutenção da preventiva, contra o pedido de revogação da resposta à acusação, com base só na denúncia e na decisão de custódia (ou decisão avulsa). | `output/<base>-manutencao-prisao.md` |
+| [`defesa-previa`](.agents/skills/defesa-previa/) | Manifestação sobre defesa prévia ou resposta à acusação: rebate as preliminares e o pedido de revogação da preventiva (no texto da `manutencao-prisao`); o mérito fica para o momento oportuno. | `output/<base>-defesa-previa.md` |
 | [`valentina`](.agents/skills/valentina/) | Analista jurídica em quatro etapas validadas; acionada só pelo nome. | `output/<base>-valentina.md` |
 | [`localizar-pessoa`](.agents/skills/localizar-pessoa/) | Endereços, diligências e situação de localização de pessoas nos autos. Pesquisa externa só com autorização. | `output/<base>-localizar-pessoa.md` |
 
@@ -264,6 +266,8 @@ output/<base>-denuncia.md              ← denuncia
 output/<base>-apelacao.md              ← apelacao
 output/<base>-contrarrazoes.md         ← contrarrazoes
 output/<base>-anpp-manifestacao.md     ← anpp-manifestacao
+output/<base>-manutencao-prisao.md     ← manutencao-prisao
+output/<base>-defesa-previa.md         ← defesa-previa
 output/<base>-valentina.md             ← valentina
 output/<base>-localizar-pessoa.md      ← localizar-pessoa
 output/<nome>.docx                     ← md-to-docx (a pedido, a partir de qualquer .md acima)
@@ -311,7 +315,7 @@ autorização expressa, caso a caso:
 - **Transcrição**: o áudio é processado localmente pelo faster-whisper e nunca é enviado a serviço
   externo. A internet só é usada para baixar os pesos do modelo na primeira vez.
 
-A pesquisa de jurisprudência (alegações finais, apelação, contrarrazões, valentina) consulta
+A pesquisa de jurisprudência (alegações finais, apelação, contrarrazões, defesa prévia, valentina) consulta
 primeiro a base local e só vai à web para o que faltar, buscando por tema jurídico (por exemplo,
 "insignificância munição contexto outro crime STJ"), não por dados do processo.
 
@@ -371,11 +375,12 @@ dados **anonimizados ou fictícios**:
 | `.agents/skills/alegacoes-finais/references/` | Alegações finais de modelo + `indice.md` | Grave o `.md` da peça e acrescente ao `indice.md` uma seção `## <arquivo>.md` com crime, réus, objeto, prova oral, fundamentação, antecedentes, pedido e traços de estilo, no padrão das entradas existentes. |
 | `.agents/skills/apelacao/references/` | Dois exemplos de apelação | A skill lê os arquivos citados por nome no `SKILL.md` (seção "Uso das referências"); para um novo exemplo, grave o `.md` e acrescente o nome nessa seção. |
 | `.agents/skills/contrarrazoes/references/` | Dois exemplos de contrarrazões | Idem: grave o `.md` e cite-o na seção "Uso das referências" do `SKILL.md`. |
+| `.agents/skills/defesa-previa/references/` | Um exemplo de manifestação sobre defesa prévia | Idem. |
 | `.agents/skills/anpp-manifestacao/references/` | `exemplos-preambulo.md` (sigiloso) e `cabimento-anpp.md` (público, versionado) | Acrescente um novo `## Exemplo N: ...` ao `exemplos-preambulo.md`. |
 
 ### Teses e jurisprudência (`.agents/references/teses.md` e `julgados.md`)
 
-Base **compartilhada** pelas skills `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`,
+Base **compartilhada** pelas skills `alegacoes-finais`, `apelacao`, `contrarrazoes`, `defesa-previa` e `valentina`,
 em **uma cópia só** (não duplique dentro das skills). É **sigilosa e fica fora do Git**
 (`.agents/references/` está no `.gitignore`): num clone novo a pasta vem vazia e você precisa
 gerar os dois arquivos. Sem eles, as skills avisam e seguem só com a pesquisa externa.
@@ -507,7 +512,7 @@ usa uns 2 GB de RAM (16 GB bastam).
 │   │   ├── transcrever-midia/       # transcrição local com FFmpeg + faster-whisper
 │   │   ├── esquematizar-processos/  analisar-flagrante/  alegacoes-finais/
 │   │   ├── denuncia/  apelacao/  contrarrazoes/  anpp-manifestacao/
-│   │   ├── valentina/  localizar-pessoa/
+│   │   ├── manutencao-prisao/  defesa-previa/  valentina/  localizar-pessoa/
 │   │   ├── resumidor-pecas/         # inclui o script de extração de .docx
 │   │   ├── md-to-docx/              # inclui assets/template.docx
 │   │   └── indexador-denuncias/
