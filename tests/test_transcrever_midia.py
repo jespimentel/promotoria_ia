@@ -11,7 +11,7 @@ from uuid import uuid4
 
 SCRIPT = (
     Path(__file__).parents[1]
-    / ".claude/skills/transcrever-midia/scripts/transcrever_midia.py"
+    / ".agents/skills/transcrever-midia/scripts/transcrever_midia.py"
 )
 SPEC = importlib.util.spec_from_file_location("transcrever_midia", SCRIPT)
 assert SPEC and SPEC.loader
@@ -30,9 +30,10 @@ class ModeloFalso:
 
 
 class TranscreverMidiaTests(unittest.TestCase):
-    def test_timestamp_arredonda_e_formata(self):
-        self.assertEqual(MODULO.timestamp(3661.2345), "01:01:01.234")
-        self.assertEqual(MODULO.timestamp(-1), "00:00:00.000")
+    def test_timestamp_compacto_trunca_e_formata(self):
+        self.assertEqual(MODULO.timestamp(3661.9), "1:01:01")
+        self.assertEqual(MODULO.timestamp(75.9), "01:15")
+        self.assertEqual(MODULO.timestamp(-1), "00:00")
 
     def test_markdown_preserva_texto_e_timestamps(self):
         info = SimpleNamespace(language="pt", language_probability=0.98765)
@@ -45,7 +46,8 @@ class TranscreverMidiaTests(unittest.TestCase):
         self.assertIn("tipo_documento: transcricao_midia", texto)
         self.assertIn("processo_cnj: null", texto)
         self.assertIn("probabilidade_idioma: 0.9877", texto)
-        self.assertIn("[00:00:00.000 → 00:00:01.250] Olá, mundo.", texto)
+        self.assertIn("[00:00] Olá, mundo.", texto)
+        self.assertIn("marcador_tempo:", texto)
 
     def test_markdown_registra_ausencia_de_fala(self):
         info = SimpleNamespace(language="pt", language_probability=0.0)

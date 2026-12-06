@@ -28,8 +28,17 @@ md/*
 !md/.gitkeep
 output/*
 !output/.gitkeep
+.DS_Store
 
-# Exemplos de estilo das skills = casos REAIS (sigilosos). Não vão para o GitHub; apenas
-# a pasta é preservada (via .gitkeep) para que a skill saiba onde procurá-los localmente.
-.claude/skills/**/exemplos/*
-!.claude/skills/**/exemplos/.gitkeep
+# references/ das skills = por padrão material SIGILOSO (casos reais usados como exemplo de
+# estilo). Não vai para o GitHub; apenas a pasta é preservada (via .gitkeep). Falha para o lado
+# seguro: um arquivo novo em references/ fica ignorado até ser liberado explicitamente abaixo.
+.agents/skills/**/references/*
+!.agents/skills/**/references/.gitkeep
+
+# Exceções: material de consulta público, que PODE ir para o Git.
+!.agents/skills/anpp-manifestacao/references/cabimento-anpp.md
+
+# Vínculo local para o Claude Code, criado por `uv run python scripts/setup.py`
+# (symlink/junction para .agents/skills; não versionar — quebra no Windows).
+.claude/skills
