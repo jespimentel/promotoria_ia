@@ -36,6 +36,10 @@ output/*
 .agents/skills/**/references/*
 !.agents/skills/**/references/.gitkeep
 
+# Base compartilhada de teses e jurisprudência (curada pelo usuário): sigilosa, fica só local.
+.agents/references/*
+!.agents/references/.gitkeep
+
 # Exceções: material de consulta público, que PODE ir para o Git.
 !.agents/skills/anpp-manifestacao/references/cabimento-anpp.md
 

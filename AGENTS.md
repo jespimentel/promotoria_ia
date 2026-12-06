@@ -127,7 +127,7 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
     versionar uma referência pública, libere-a explicitamente no `.gitignore`.
 - **Base compartilhada:** `.agents/references/` guarda a base de teses e jurisprudência
   (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes` e `valentina`, em **uma cópia só**
-  (não duplique nas skills). Consulte-a de forma seletiva (`grep` pelos títulos), nunca inteira. A
+  (não duplique nas skills). **Sigilosa: fica fora do Git** (ver `.gitignore`). Consulte-a de forma seletiva (`grep` pelos títulos), nunca inteira. A
   base é **curada pelo usuário**: seus itens podem e devem ser usados, se cabíveis à posição
   defendida na peça, **sem** verificação de vigência na web (esta vale só para fontes de fora).
 - **Pastas do pipeline são compartilhadas** (`input/`, `md/`, `output/`, planas — ver seção
