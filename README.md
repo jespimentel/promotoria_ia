@@ -64,6 +64,12 @@ Vale para Mac e Windows (e Linux). Faça uma vez por máquina.
 Na primeira transcrição de mídia, os pesos do Whisper (uns 1,5 GB) são baixados uma vez; ver
 [Transcrição: modelo e desempenho](#transcrição-modelo-e-desempenho).
 
+**Atualizar uma máquina já instalada:** depois de cada `git pull`, rode `uv sync` e
+`uv run python scripts/setup.py`. O `setup.py` refaz o vínculo `.claude/skills` se ele tiver
+sumido e, numa máquina com a estrutura antiga (`.claude/skills` como pasta comum), migra sozinho
+as peças de modelo para `.agents/skills/*/references/`, guardando a pasta antiga num backup
+`.claude/skills-antigo-*` (fora do Git), que você apaga depois de conferir.
+
 ## Como usar
 
 1. Coloque os documentos do caso em `input/` (PDF dos autos, `.docx` de peças, áudio e vídeo da

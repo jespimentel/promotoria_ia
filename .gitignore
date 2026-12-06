@@ -42,3 +42,5 @@ output/*
 # Vínculo local para o Claude Code, criado por `uv run python scripts/setup.py`
 # (symlink/junction para .agents/skills; não versionar — quebra no Windows).
 .claude/skills
+# Backup da estrutura antiga feito pelo setup.py na migração (contém peças sigilosas).
+.claude/skills-antigo-*/
