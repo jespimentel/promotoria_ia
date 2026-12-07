@@ -128,11 +128,11 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   - `scripts/` — código executável da skill (rodar com `uv run python`).
   - `assets/` — modelos e recursos estáticos: formulário/gabarito com placeholders, a estrutura
     que a skill preenche. Versionado no Git.
-  - `references/` — material de consulta lido sob demanda (disclosure progressivo). **Por padrão é
-    sigiloso e fica fora do Git**: ali ficam os casos **reais** usados só como referência de
-    forma/estilo (nunca como fonte de fatos). O `.gitignore` ignora todo `references/` das skills,
-    exceto o `.gitkeep` e as exceções públicas listadas nele (hoje, `cabimento-anpp.md`). Para
-    versionar uma referência pública, libere-a explicitamente no `.gitignore`.
+  - `references/` — material de consulta lido sob demanda (disclosure progressivo): exemplos usados
+    só como referência de forma/estilo (nunca como fonte de fatos). **Versionado no Git, com os
+    exemplos anonimizados** (FULANO DE TAL, Beltrano de Tal etc.); anonimize qualquer exemplo novo
+    antes de gravá-lo. **Exceção:** `denuncia/references/` (denúncias reais) é sigilosa e fica fora do
+    Git, salvo o `.gitkeep`.
 - **Base compartilhada:** `.agents/references/` guarda a base de teses e jurisprudência
   (`teses.md`, `julgados.md`) usada por `alegacoes-finais`, `apelacao`, `contrarrazoes`, `defesa-previa` e `valentina`, em **uma cópia só**
   (não duplique nas skills). **Sigilosa: fica fora do Git** (ver `.gitignore`). O usuário a gera
@@ -224,7 +224,7 @@ São **dados sigilosos** e ficam fora do GitHub (ignorados pelo `.gitignore`, ex
 `.gitkeep` que preservam a estrutura de pastas):
 
 - `input/`, `md/` e `output/` — autos de entrada, texto extraído e peças/relatórios gerados.
-- `.agents/skills/**/references/` — os casos reais usados como referência de estilo.
+- `.agents/skills/denuncia/references/` — as denúncias reais usadas como referência de estilo.
 - `.agents/references/` — a base de teses e julgados (`teses.md`, `julgados.md`).
 
 Nunca remova essas entradas do `.gitignore`: elas permitem compartilhar as skills via GitHub

@@ -30,18 +30,17 @@ output/*
 !output/.gitkeep
 .DS_Store
 
-# references/ das skills = por padrão material SIGILOSO (casos reais usados como exemplo de
-# estilo). Não vai para o GitHub; apenas a pasta é preservada (via .gitkeep). Falha para o lado
-# seguro: um arquivo novo em references/ fica ignorado até ser liberado explicitamente abaixo.
-.agents/skills/**/references/*
-!.agents/skills/**/references/.gitkeep
+# assets/ e references/ das skills VÃO para o GitHub: modelos e exemplos anonimizados
+# (FULANO DE TAL etc.). Antes de versionar um exemplo novo, anonimize-o.
+#
+# Exceção: as denúncias reais da skill denuncia (indexadas pelo indexador-denuncias) ficam só
+# locais; apenas a pasta é preservada (via .gitkeep).
+.agents/skills/denuncia/references/*
+!.agents/skills/denuncia/references/.gitkeep
 
 # Base compartilhada de teses e jurisprudência (curada pelo usuário): sigilosa, fica só local.
 .agents/references/*
 !.agents/references/.gitkeep
-
-# Exceções: material de consulta público, que PODE ir para o Git.
-!.agents/skills/anpp-manifestacao/references/cabimento-anpp.md
 
 # Vínculo local para o Claude Code, criado por `uv run python scripts/setup.py`
 # (symlink/junction para .agents/skills; não versionar — quebra no Windows).

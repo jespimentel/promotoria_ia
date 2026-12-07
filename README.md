@@ -57,8 +57,8 @@ Vale para Mac e Windows (e Linux). Faça uma vez por máquina.
    `tesseract` estão no `PATH`.
 4. **Instale o agente** que vai usar (Claude Code, Gemini CLI ou Codex) e abra a **raiz do
    repositório** como pasta de trabalho. Veja [Uso com Claude Code, Gemini e Codex](#uso-com-claude-code-gemini-e-codex).
-5. **Leve as bases sigilosas**, se você já as tiver em outra máquina: os `references/` das skills
-   (denúncias e peças de modelo) não vêm pelo Git. Copie-os por disco criptografado ou pasta
+5. **Leve as bases sigilosas**, se você já as tiver em outra máquina: as denúncias de modelo
+   (`denuncia/references/`) e a base de teses e julgados (`.agents/references/`) não vêm pelo Git. Copie-os por disco criptografado ou pasta
    privada. Sem eles as skills funcionam, mas sem os exemplos de estilo.
 
 Na primeira transcrição de mídia, os pesos do Whisper (uns 1,5 GB) são baixados uma vez; ver
@@ -321,8 +321,9 @@ primeiro a base local e só vai à web para o que faltar, buscando por tema jur�
 
 ## Atualizar as bases de conhecimento
 
-As skills de redação aprendem estilo e jurisprudência de bases que você mantém. Todas são
-**sigilosas e ficam só na sua máquina** (fora do Git): as de estilo e a de teses e julgados.
+As skills de redação aprendem estilo e jurisprudência de bases que você mantém. As denúncias de
+modelo e a base de teses e julgados são **sigilosas e ficam só na sua máquina** (fora do Git); as
+demais peças de modelo vão para o Git, anonimizadas.
 
 ### Denúncias de modelo (`.agents/skills/denuncia/references/`)
 
@@ -365,10 +366,10 @@ só `.docx` é aceito (`.doc`, `.odt`, `.rtf` e `.pdf` são ignorados; converta 
 digitalizada como imagem, sem texto, é sinalizada e não é resumida. Prefira variedade de tipos
 penais a quantidade.
 
-### Outras peças de modelo (sigilosas, manutenção manual)
+### Outras peças de modelo (versionadas, manutenção manual)
 
-Estas pastas também ficam fora do Git e não têm skill de indexação; edite-as à mão, sempre com
-dados **anonimizados ou fictícios**:
+Estas pastas vão para o Git e não têm skill de indexação; edite-as à mão, sempre com dados
+**anonimizados ou fictícios** (FULANO DE TAL, Beltrano de Tal etc.):
 
 | Pasta | Conteúdo | Como acrescentar um modelo |
 |---|---|---|
@@ -376,7 +377,7 @@ dados **anonimizados ou fictícios**:
 | `.agents/skills/apelacao/references/` | Dois exemplos de apelação | A skill lê os arquivos citados por nome no `SKILL.md` (seção "Uso das referências"); para um novo exemplo, grave o `.md` e acrescente o nome nessa seção. |
 | `.agents/skills/contrarrazoes/references/` | Dois exemplos de contrarrazões | Idem: grave o `.md` e cite-o na seção "Uso das referências" do `SKILL.md`. |
 | `.agents/skills/defesa-previa/references/` | Um exemplo de manifestação sobre defesa prévia | Idem. |
-| `.agents/skills/anpp-manifestacao/references/` | `exemplos-preambulo.md` (sigiloso) e `cabimento-anpp.md` (público, versionado) | Acrescente um novo `## Exemplo N: ...` ao `exemplos-preambulo.md`. |
+| `.agents/skills/anpp-manifestacao/references/` | `exemplos-preambulo.md` e `cabimento-anpp.md` | Acrescente um novo `## Exemplo N: ...` ao `exemplos-preambulo.md`. |
 
 ### Teses e jurisprudência (`.agents/references/teses.md` e `julgados.md`)
 
@@ -536,9 +537,9 @@ Cada skill vive em `.agents/skills/<nome>/`, com seu `SKILL.md` e, conforme a ne
 
 - **`scripts/`**: código da skill, executado com `uv run python`;
 - **`assets/`**: modelos com placeholders, a estrutura que a skill preenche (versionado);
-- **`references/`**: material de consulta lido sob demanda. **Por padrão é sigiloso e fica fora do
-  Git** (casos reais usados só como referência de forma e estilo, nunca como fonte de fatos); só
-  vão ao Git as exceções liberadas no `.gitignore` (hoje, `cabimento-anpp.md`).
+- **`references/`**: material de consulta lido sob demanda (exemplos usados só como referência de
+  forma e estilo, nunca como fonte de fatos). Versionado, com os exemplos **anonimizados**; a
+  exceção é `denuncia/references/` (denúncias reais), sigilosa e fora do Git.
 
 ## Ambiente Python, testes e manutenção
 
@@ -565,14 +566,13 @@ que preservam a estrutura de pastas):
 
 - `input/`, `md/` e `output/` (inclusive `output/versoes/`): autos de entrada, texto extraído e
   peças e relatórios gerados;
-- `.agents/skills/**/references/`: os casos reais usados como referência de estilo (salvo as
-  exceções públicas liberadas no `.gitignore`);
+- `.agents/skills/denuncia/references/`: as denúncias reais usadas como referência de estilo;
 - `.agents/references/`: a base de teses e julgados (`teses.md`, `julgados.md`), gerada a partir
   das suas notas do Google Keep.
 
 Essas entradas do `.gitignore` permitem **compartilhar as skills** via GitHub sem expor dados de
 processos: não as remova. Como esses dados não vão pelo Git, leve-os entre máquinas por disco
-criptografado ou pasta privada e **mantenha backup** dos `references/` das skills (a base de
+criptografado ou pasta privada e **mantenha backup** das denúncias de modelo (`denuncia/references/`; a base de
 teses e julgados se refaz a partir do Keep). Levar o `md/` evita refazer
 OCR e transcrição.
 
