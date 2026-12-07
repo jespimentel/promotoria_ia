@@ -91,6 +91,8 @@ seguintes reaproveitam o texto.
 >
 > Analise todos os autos de flagrante.
 >
+> Faça o relatório da audiência.
+>
 > Elabore as alegações finais de todos os processos.
 
 **Skills por caso** (rodam só a pedido, para o caso indicado; se houver mais de um candidato, a
@@ -145,6 +147,12 @@ anterior é arquivada em `output/versoes/` antes de a nova ser gravada.
 Os `.docx` são extraídos pelo script `extrair_texto.py` (da `resumidor-pecas`), que grava em
 `md/<base>.md`.
 
+### Relatório de audiência (fonte: a transcrição)
+
+| Skill | O que faz | Saída |
+|---|---|---|
+| [`relatorio-audiencia`](.agents/skills/relatorio-audiencia/) | Relatório executivo de cada audiência, só com o que está na transcrição: identificação, resumo, incidentes, depoimentos com marcação de tempo, pontos controvertidos, contradições e providências. Junta as partes de uma mesma audiência; dado ausente vira "Não consta na transcrição". | `output/<base-da-primeira-mídia>-relatorio-audiencia.md` |
+
 ### Fluxo dos autos, em lote (nome-base = número CNJ)
 
 | Skill | O que faz | Saída |
@@ -194,8 +202,8 @@ input/                         md/                      output/
 **Extração automática.** Ao ser acionada, a skill verifica se o texto existe em `md/` e, se faltar,
 extrai sozinha, sem perguntar. As skills em lote extraem todas as origens pendentes de `input/`. As
 skills por caso extraem só o PDF do caso (aquele cujo nome contém o CNJ indicado, ou o único PDF de
-`input/`). Mídias só são transcritas automaticamente pela `alegacoes-finais`; para as demais skills
-que usam prova oral, peça a transcrição antes. A extração nunca refaz o que já existe.
+`input/`). Mídias só são transcritas automaticamente pela `alegacoes-finais` e pela
+`relatorio-audiencia`; para as demais skills que usam prova oral, peça a transcrição antes. A extração nunca refaz o que já existe.
 
 O Markdown extraído **não numera páginas**: o índice da página no PDF não é a folha dos autos. As
 skills citam as `fls.` que constam do próprio texto e nunca inventam numeração. Páginas lidas por
@@ -206,7 +214,8 @@ OCR trazem o marcador `<!-- fonte: Tesseract -->` (podem ter erros de leitura).
 As skills de peça que usam prova oral (`alegacoes-finais`, `apelacao`, `contrarrazoes` e
 `valentina`) leem as transcrições `md/*-transcricao.md` junto com os autos. A `denuncia` não as
 usa: trabalha só com o inquérito. Uma transcrição **nunca** é tratada como auto: não entra nos
-lotes e não gera artefato próprio.
+lotes. A exceção é a `relatorio-audiencia`, que relata a própria audiência a partir da
+transcrição, sem ler os autos.
 
 **Como organizar as mídias.** Deixe em `input/` **só as mídias do processo em andamento**, com nomes
 que indiquem a **ordem de gravação**, por exemplo `audiencia_1_V.mp4`, `audiencia_2_V.mp4` (uma
@@ -270,6 +279,7 @@ output/<base>-manutencao-prisao.md     ← manutencao-prisao
 output/<base>-defesa-previa.md         ← defesa-previa
 output/<base>-valentina.md             ← valentina
 output/<base>-localizar-pessoa.md      ← localizar-pessoa
+output/<mídia>-relatorio-audiencia.md  ← relatorio-audiencia (nome da primeira mídia)
 output/<nome>.docx                     ← md-to-docx (a pedido, a partir de qualquer .md acima)
 ```
 
@@ -514,6 +524,7 @@ usa uns 2 GB de RAM (16 GB bastam).
 │   │   ├── esquematizar-processos/  analisar-flagrante/  alegacoes-finais/
 │   │   ├── denuncia/  apelacao/  contrarrazoes/  anpp-manifestacao/
 │   │   ├── manutencao-prisao/  defesa-previa/  valentina/  localizar-pessoa/
+│   │   ├── relatorio-audiencia/     # relatório executivo a partir da transcrição
 │   │   ├── resumidor-pecas/         # inclui o script de extração de .docx
 │   │   ├── md-to-docx/              # inclui assets/template.docx
 │   │   └── indexador-denuncias/

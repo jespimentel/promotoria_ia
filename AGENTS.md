@@ -38,7 +38,7 @@ confirmação (ver "Extração automática").
 O usuário **não precisa extrair nada antes** de pedir uma skill. Ao ser acionada, a skill que
 depende de `md/` verifica se o texto existe e, se faltar, aciona **ela mesma** o estágio de extração
 (sem perguntar): PDF → `extrator-pdf`; `.docx` → `extrair_texto.py`; mídia (só quando a skill usa
-prova oral, como `alegacoes-finais`) → `transcrever-midia`. Skills **em lote** extraem todas as
+prova oral, como `alegacoes-finais` e `relatorio-audiencia`) → `transcrever-midia`. Skills **em lote** extraem todas as
 origens pendentes de `input/` (a `resumidor-pecas`, só os `.pdf` e `.docx`); skills **sob demanda, por caso** (`denuncia`, `apelacao`,
 `contrarrazoes`, `anpp-manifestacao`, `manutencao-prisao`, `defesa-previa`, `valentina`, `localizar-pessoa`) extraem **só o PDF do caso**
 (o PDF cujo nome contém o CNJ ou nome-base indicado, ou o único PDF de `input/`). Se não houver nem
@@ -62,6 +62,8 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
   `anpp-manifestacao`, `manutencao-prisao`, `defesa-previa`, `valentina` e `localizar-pessoa` dependem de decisão do
   usuário (objetivo recursal, cabimento, pedido de revogação, encaminhamento, pessoa a localizar) e só rodam a pedido expresso, para o
   caso indicado. A `valentina` é interativa em quatro etapas e só é acionada pelo nome.
+- **`relatorio-audiencia`** é um **fluxo à parte** (a fonte é a própria transcrição, não o auto):
+  grava um relatório por audiência em `output/<base-da-primeira-mídia>-relatorio-audiencia.md`.
 - **`resumidor-pecas`** é um **fluxo à parte** (triagem de peças avulsas, nome-base = nome da peça,
   não o número do processo): grava `output/<peça>.md` + um `indice.md` consolidado; não colide com
   o fluxo dos autos. Roda **em lote sobre `input/`**: indexa todo `.pdf` e `.docx` da pasta (ou só
@@ -73,6 +75,11 @@ Todas leem o texto em `md/<base>.md`. Quanto à **saída** no `output/` plano, n
 - **`transcrever-midia`** (`.agents/skills/transcrever-midia/`) — transcreve localmente arquivos
   de áudio e vídeo de `input/` para `md/<base>-transcricao.md`, com timestamps e metadados de
   associação, usando FFmpeg e faster-whisper.
+- **`relatorio-audiencia`** (`.agents/skills/relatorio-audiencia/`) — relatório executivo de
+  audiência com base **exclusiva** na transcrição (identificação, resumo, incidentes, depoimentos com
+  marcação de tempo, pontos controvertidos, contradições e providências); dado ausente não interrompe
+  o trabalho. Em lote, um por audiência (junta as partes). Grava
+  `output/<base>-relatorio-audiencia.md`.
 - **`alegacoes-finais`** (`.agents/skills/alegacoes-finais/`) — redige minuta de alegações
   finais em ação penal analisando conjuntamente `md/<base>.md` e todas as
   `md/*-transcricao.md` associadas ao processo (pelo CNJ ou pelas mídias em `input/`, na ordem do nome). Uma transcrição nunca é tratada como auto
@@ -164,7 +171,9 @@ as skills futuras:
 - **Transcrições não são autos:** arquivos `md/*-transcricao.md` ou com
   `tipo_documento: transcricao_midia` são fontes complementares. Não entram no lote como processos
   independentes; as skills que usam prova oral (`alegacoes-finais`, `apelacao`, `contrarrazoes`,
-  `valentina`) as associam ao auto correspondente e as analisam com ele, pelas regras abaixo.
+  `valentina`) as associam ao auto correspondente e as analisam com ele, pelas regras abaixo. A
+  exceção é a `relatorio-audiencia`, cuja fonte é a própria transcrição: processa também as sem CNJ
+  cuja mídia já saiu de `input/` (agrupamento definido no `SKILL.md` dela).
 - **Transcrições: associação e ordem.** Uma audiência pode ter **várias gravações** (partes), e um
   processo pode ter **mais de uma audiência**. Fluxo de trabalho do projeto: em `input/` ficam
   **só as mídias do processo em andamento**, e o **nome do arquivo indica a ordem de gravação**.
