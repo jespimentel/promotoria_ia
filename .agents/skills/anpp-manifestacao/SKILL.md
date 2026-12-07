@@ -1,6 +1,6 @@
 ---
 name: anpp-manifestacao
-description: Preenche a manifestação processual e as notificações de ANPP (investigado e vítima) a partir de md/BASE.md, depois que o cabimento já foi decidido pelo Promotor, gerando output/BASE-anpp-manifestacao.md. Usa o relatório do esquematizar-processos como apoio, se existir. Só acione a pedido expresso, para o(s) caso(s) indicado(s) (ex.: "monte a manifestação de ANPP", "notifique o investigado para o ANPP").
+description: Preenche a manifestação processual e as notificações de ANPP (investigado e vítima) a partir de md/BASE.md, depois que o cabimento já foi decidido pelo Promotor, gerando output/BASE-anpp-manifestacao.md. Usa o relatório do esquematizar-processos como apoio, se existir. Só acione a pedido expresso, para o(s) caso(s) indicado(s) (por exemplo, "monte a manifestação de ANPP", "notifique o investigado para o ANPP").
 ---
 
 # Manifestação e notificações de ANPP

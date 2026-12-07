@@ -1,6 +1,6 @@
 ---
 name: relatorio-audiencia
-description: Gera um relatório executivo e técnico de uma audiência judicial com base exclusiva na transcrição em md/*-transcricao.md (identificação do ato, resumo executivo, incidentes, síntese de cada depoimento com marcação de tempo, quadro de pontos controvertidos, contradições, depoimentos em prosa e providências), gravando output/BASE-relatorio-audiencia.md. Transcreve sozinha as mídias pendentes de input/. Use quando o usuário pedir relatório, resumo, síntese ou análise de uma audiência, gravação, mídia ou transcrição (ex.: "faça o relatório da audiência", "o que foi dito na audiência?").
+description: Gera um relatório executivo e técnico de uma audiência judicial com base exclusiva na transcrição em md/*-transcricao.md (identificação do ato, resumo executivo, incidentes, síntese de cada depoimento com marcação de tempo, quadro de pontos controvertidos, contradições, depoimentos em prosa e providências), gravando output/BASE-relatorio-audiencia.md. Transcreve sozinha as mídias pendentes de input/. Use quando o usuário pedir relatório, resumo, síntese ou análise de uma audiência, gravação, mídia ou transcrição (por exemplo, "faça o relatório da audiência" ou "o que foi dito na audiência?").
 ---
 
 # Relatório executivo de audiência
