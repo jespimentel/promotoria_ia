@@ -40,8 +40,10 @@ nomes gerados.
   linhas, 12 pt depois do parágrafo e recuo de 1,25 cm na primeira linha; o estilo **Quote**,
   o recuo e o corpo menor das citações. O script só escolhe o estilo de cada bloco.
 - **Parágrafos:** justificados, com recuo de primeira linha. Sem recuo: endereçamento
-  (`EXCELENTÍSSIMO...`, `Autos nº`, `MM. Juiz:`), linhas terminadas em `:` e blocos de linhas
+  (`EXCELENTÍSSIMO...`, `Autos nº`), linhas terminadas em `:` e blocos de linhas
   curtas (mantidas com quebra de linha, como em `Egrégio Tribunal / Colenda Câmara`).
+- **Cabeçalho:** havendo o vocativo `MM. Juiz:` no início da peça, tudo o que vem antes dele
+  (`Proc. nº`, `Assunto:`, `Classe:`, `Vara Judicial:`) sai sem recuo; o recuo começa no próprio vocativo.
 - **Títulos** (`#`) e linhas só em MAIÚSCULAS curtas (`RAZÕES DE APELAÇÃO`): negrito, sem recuo,
   centralizados (`#` nível 1 e maiúsculas) ou à esquerda.
 - **Citações** (`> ...`): estilo Quote do template.

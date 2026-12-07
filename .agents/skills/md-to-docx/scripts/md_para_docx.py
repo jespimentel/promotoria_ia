@@ -194,7 +194,15 @@ def sem_recuo_por_conteudo(txt: str) -> bool:
     )
 
 
-def escrever_bloco(doc, ancora, bloco, quebra_hr):
+def fim_do_cabecalho(blocos) -> int:
+    """Índice do vocativo ('MM. Juiz:'), a partir do qual há recuo; 0 se não houver vocativo no início."""
+    for i, (tipo, dados) in enumerate(blocos[:15]):
+        if tipo == "par" and re.match(r"(MM\.|Meritíssim)", texto_puro(dados[0].strip()), re.I):
+            return i
+    return 0
+
+
+def escrever_bloco(doc, ancora, bloco, quebra_hr, cabecalho=False, vocativo=False):
     """Insere o bloco antes de `ancora` (parágrafo do template) ou no fim se for None."""
     tipo, dados = bloco
 
@@ -272,7 +280,7 @@ def escrever_bloco(doc, ancora, bloco, quebra_hr):
     adicionar_inline(par, txt_junto, negrito=eh_maiuscula(plano) and len(plano) <= 60)
     if eh_maiuscula(plano) and len(plano) <= 60:  # título solto, ex.: RAZÕES DE APELAÇÃO
         formatar(par, alinhamento=WD_ALIGN_PARAGRAPH.CENTER, sem_recuo=True, manter_com_proximo=True)
-    elif sem_recuo_por_conteudo(plano):
+    elif cabecalho or (sem_recuo_por_conteudo(plano) and not vocativo):  # cabeçalho: antes do vocativo
         formatar(par, alinhamento=WD_ALIGN_PARAGRAPH.LEFT, sem_recuo=True)
     else:
         formatar(par)
@@ -326,8 +334,10 @@ def montar(md: str, quebra_hr: bool, assinatura: bool) -> Document:
         for p in paragrafos[idx_data:]:
             p._p.getparent().remove(p._p)
         ancora = None
-    for bloco in corpo:
-        escrever_bloco(doc, ancora, bloco, quebra_hr)
+    inicio_texto = fim_do_cabecalho(corpo)
+    for i, bloco in enumerate(corpo):
+        escrever_bloco(doc, ancora, bloco, quebra_hr, cabecalho=i < inicio_texto,
+                       vocativo=inicio_texto > 0 and i == inicio_texto)
     return doc
 
 
