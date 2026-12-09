@@ -47,3 +47,5 @@ output/*
 .claude/skills
 # Backup da estrutura antiga feito pelo setup.py na migração (contém peças sigilosas).
 .claude/skills-antigo-*/
+# Ferramentas locais (ex.: FFmpeg baixado via winget), binarios grandes e especificos da maquina.
+.tools/
